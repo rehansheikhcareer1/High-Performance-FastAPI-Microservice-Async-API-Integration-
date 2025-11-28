@@ -26,10 +26,12 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite+aiosqlite:///./app.db"
     
     # CORS
-    ALLOWED_ORIGINS: List[str] = [
-        "http://localhost:3000",
-        "http://localhost:8000",
-    ]
+    ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:8000"
+    
+    @property
+    def cors_origins(self) -> List[str]:
+        """Convert comma-separated string to list"""
+        return [origin.strip() for origin in self.ALLOWED_ORIGINS.split(",")]
     
     class Config:
         env_file = ".env"
